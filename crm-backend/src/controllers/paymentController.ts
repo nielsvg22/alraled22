@@ -1,4 +1,5 @@
 import { Response, Request } from 'express';
+import { assignInvoiceNumber } from '../lib/invoiceNumber';
 import { apiBaseUrl } from '../lib/siteUrls';
 import { db } from '../lib/db';
 import { orders, payments } from '../db/schema';
@@ -154,6 +155,8 @@ export const handleWebhook = async (req: Request, res: Response) => {
       await db.update(orders)
         .set({ status: 'PROCESSING', updatedAt: new Date() })
         .where(eq(orders.id, orderId));
+      // Factuurnummer vastleggen bij de eerste betaling (JJJJMM + volgnummer van de maand)
+      try { await assignInvoiceNumber(orderId); } catch (e: any) { console.error('[invoice] nummer toekennen mislukt:', e?.message); }
     }
 
     res.status(200).send('OK');

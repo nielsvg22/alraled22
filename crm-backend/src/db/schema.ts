@@ -97,6 +97,7 @@ export const orders = mysqlTable('Order', {
   vatReverse: boolean('vatReverse').notNull().default(false),
   // Resultaat van de BTW-controle (VIES): MATCH / UNVERIFIED + raadpleegnummer, voor de administratie
   vatCheck: varchar('vatCheck', { length: 120 }),
+  invoiceNumber: varchar('invoiceNumber', { length: 20 }).unique('Order_invoiceNumber_unique'),
   // Contact-e-mail van de klant (bij gastbestellingen het enige e-mailadres)
   customerEmail: varchar('customerEmail', { length: 255 }),
   createdAt: timestamp('createdAt').notNull().defaultNow(),
@@ -400,6 +401,12 @@ export const contactSubmissions = mysqlTable('ContactSubmission', {
 ]);
 
 // Twee-staps verificatie (admins). Staan in het schema zodat `drizzle-kit push` bij het opstarten ze niet als "onbekende" tabellen verwijdert.
+// Teller voor factuurnummers per maand (zie lib/invoiceNumber).
+export const invoiceCounters = mysqlTable('InvoiceCounter', {
+  period: varchar('period', { length: 6 }).primaryKey(),
+  last: int('last').notNull().default(0),
+});
+
 // Aanvragen groothandelspartner (zie routes/partnerRoutes). In het schema, zodat `drizzle-kit push` de tabel niet verwijdert.
 export const partnerApplications = mysqlTable('PartnerApplication', {
   id: varchar('id', { length: 36 }).primaryKey(),

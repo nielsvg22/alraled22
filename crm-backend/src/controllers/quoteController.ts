@@ -251,7 +251,7 @@ export async function generateQuotePdf(res: Response, design: typeof DEFAULT_DES
     } else {
       doc.fontSize(10).font('Helvetica').fillColor(c.ink);
     }
-    doc.text(value, metaX + 120, metaY, { width: metaW - 120, align: 'right' });
+    doc.text(value, metaX + 120, metaY, { width: metaW - 120, align: 'right', lineBreak: false });
     metaY += 18;
   };
 
