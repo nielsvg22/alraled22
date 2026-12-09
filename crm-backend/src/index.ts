@@ -43,6 +43,7 @@ import { ensureEmailLogTable } from './db/ensureEmailLogTable';
 import { ensureReviewTable } from './db/ensureReviewTable';
 import { ensurePartnerTable } from './db/ensurePartnerTable';
 import { ensureProductSeoColumns } from './db/ensureProductSeo';
+import { ensureInvoiceNumberSchema, backfillInvoiceNumbers } from './lib/invoiceNumber';
 import { seedProductSeo } from './db/seedProductSeo';
 import partnerRoutes from './routes/partnerRoutes';
 import { seedReviews } from './db/seedReviews';
@@ -119,6 +120,7 @@ async function bootstrap() {
   await ensureReviewTable();
   await ensurePartnerTable();
   await ensureProductSeoColumns();
+  await ensureInvoiceNumberSchema();
   await ensureTwoFactorTables();
   await resetTwoFactorFromEnv();
   await ensureAdmin();
@@ -128,6 +130,7 @@ async function bootstrap() {
   await seedLegalComplaints();
   await seedReviews();
   await seedProductSeo();
+  try { const n = await backfillInvoiceNumbers(); if (n) console.log(`[invoice] ${n} bestaande betaalde bestellingen genummerd`); } catch (e: any) { console.error('[invoice] nummering achteraf mislukt:', e?.message); }
 }
 
 bootstrap();

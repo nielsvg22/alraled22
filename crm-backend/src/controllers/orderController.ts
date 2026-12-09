@@ -14,6 +14,7 @@ import * as usersRepo from '../db/usersRepo';
 import nodeCrypto from 'node:crypto';
 import createMollieClient, { Payment } from '@mollie/api-client';
 import { createShipment, getSendcloudSettings, computeShippingCost } from '../lib/sendcloud';
+import { assignInvoiceNumber } from '../lib/invoiceNumber';
 
 const orderSchema = z.object({
   items: z.array(z.object({
@@ -392,7 +393,8 @@ export const getOrderInvoicePdf = async (req: AuthRequest, res: Response) => {
 
     const createdDate = new Date(order.createdAt);
     const invoiceDate = createdDate.toLocaleDateString('nl-NL');
-    const invoiceNumber = `INV-${createdDate.toISOString().slice(0, 10).replace(/-/g, '')}-${order.id.slice(0, 6).toUpperCase()}`;
+    // Vast factuurnummer (JJJJMM + volgnummer van de maand); wordt bij de eerste betaling of anders nu toegekend
+    const invoiceNumber = (await assignInvoiceNumber(order.id)) || order.id.slice(0, 8).toUpperCase();
     const filename = `factuur-${invoiceNumber}.pdf`;
 
     const discountAmount = Number(order.discountAmount || 0);
