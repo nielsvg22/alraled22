@@ -555,7 +555,7 @@ const Header = () => {
                 <div className="px-4 pb-2">
                   <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">{t('nav.products')}</span>
                 </div>
-                <div className="grid grid-cols-2 gap-2 px-2">
+                <div className="grid grid-cols-1 min-[480px]:grid-cols-2 gap-2 px-2">
                   {menuCategories.map(cat => (
                     <Link
                       key={cat.id}
@@ -569,7 +569,7 @@ const Header = () => {
                           : <svg className="w-4 h-4 text-gray-300 group-hover:text-primary/40 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
                         }
                       </div>
-                      <span className="text-xs font-semibold text-gray-700 group-hover:text-primary transition-colors leading-tight break-words">{categoryLabel(cat)}</span>
+                      <span className="text-xs font-semibold text-gray-700 group-hover:text-primary transition-colors leading-tight break-words min-w-0">{categoryLabel(cat)}</span>
                     </Link>
                   ))}
                 </div>
