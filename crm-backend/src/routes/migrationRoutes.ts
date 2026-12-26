@@ -1,10 +1,10 @@
 import { Router, Response } from 'express';
-import { authMiddleware, AuthRequest } from '../middleware/authMiddleware';
+import { authMiddleware, adminMiddleware, AuthRequest } from '../middleware/authMiddleware';
 import { pool } from '../lib/db';
 
 const router = Router();
 
-router.get('/run', authMiddleware, async (req: AuthRequest, res: Response) => {
+router.get('/run', authMiddleware, adminMiddleware, async (req: AuthRequest, res: Response) => {
   try {
     const columns = [
       { name: 'shippingName', def: 'varchar(255) DEFAULT NULL' },

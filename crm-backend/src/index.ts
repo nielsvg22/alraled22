@@ -32,7 +32,6 @@ import importRoutes from './routes/importRoutes';
 import contactRoutes from './routes/contactRoutes';
 import shippingRoutes from './routes/shippingRoutes';
 import migrationRoutes from './routes/migrationRoutes';
-import migrateRailwayRoutes from './routes/migrateRailway';
 import logRoutes from './routes/logRoutes';
 import { db } from './lib/db';
 import { users } from './db/schema';
@@ -45,6 +44,7 @@ import { ensurePartnerTable } from './db/ensurePartnerTable';
 import { ensureProductSeoColumns } from './db/ensureProductSeo';
 import { ensureInvoiceNumberSchema, backfillInvoiceNumbers } from './lib/invoiceNumber';
 import { seedProductSeo } from './db/seedProductSeo';
+import { logUploadsOnce } from './lib/logUploadsOnce';
 import partnerRoutes from './routes/partnerRoutes';
 import { seedReviews } from './db/seedReviews';
 import reviewRoutes from './routes/reviewRoutes';
@@ -130,6 +130,7 @@ async function bootstrap() {
   await seedLegalComplaints();
   await seedReviews();
   await seedProductSeo();
+  await logUploadsOnce(process.env.UPLOADS_DIR ? path.resolve(process.env.UPLOADS_DIR) : path.join(process.cwd(), 'uploads'));
   try { const n = await backfillInvoiceNumbers(); if (n) console.log(`[invoice] ${n} bestaande betaalde bestellingen genummerd`); } catch (e: any) { console.error('[invoice] nummering achteraf mislukt:', e?.message); }
 }
 
@@ -242,7 +243,6 @@ app.use('/api/geo',     geoRoutes);
 app.use('/api/shipping', shippingRoutes);
 app.use('/api/sendcloud', sendcloudWebhookRoutes);
 app.use('/api/migration', migrationRoutes);
-app.use('/api/migrate-railway', migrateRailwayRoutes);
 app.use('/api/logs', logRoutes);
 app.use('/api/snelstart', snelstartRoutes);
 app.use('/api/discounts', discountCodeRoutes);
